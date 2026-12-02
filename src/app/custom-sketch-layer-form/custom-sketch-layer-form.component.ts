@@ -123,9 +123,9 @@ export class CustomSketchLayerFormComponent{
     this.form = this.fb.group(formControls);
     //check initial visibility of conditional fields
     this.updateFieldVisibility(this.form.getRawValue());
-    //subscribe to form value changes to handle conditional field visibility
-    this.subToFormValueChanges = this.form.valueChanges.subscribe(values => {
-      this.updateFieldVisibility(values);
+    // Read-only controls are disabled and omitted from the emitted values.
+    this.subToFormValueChanges = this.form.valueChanges.subscribe(() => {
+      this.updateFieldVisibility(this.form.getRawValue());
     });
     this.isVisible = true;
 
